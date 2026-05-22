@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Categoria de dados de um nadador</title>
+</head>
+<body>
+  <main>
+    <h1>Categoria de dados de um nadador</h1>
+    
+    <form action="/categoria" method="post">
+      <label for="inome">Nome do Nadador:</label>
+      <input type="text" name="nome" id="inome" placeholder="Digite o nome do nadador:" value="<%= (valores.nome) ? valores.nome : '' %>">
+      
+      <label for="id-idade">Idade do nadador: </label>
+      <input type="number" name="idade" id="id-idade" value="<%= (valores.idade) ? valores.idade : '' %>" placeholder="Digite a Idade:" />
+      
+      <button type="submit">Enviar</button>
+    </form>
+
+  <% if(retorno) { %>
+  <section class="retorno">
+    <h3>Temos dados de retorno:</h3>
+    <p>Nome: <%= retorno.nome %> </p>
+    <p>Idade: <%= retorno.idade %> </p>
+    <p>Categoria: <%= retorno.categoria %></p>
+  </section>
+<% } else { %>
+  <section class="erro">
+    <h3>Não temos dados de retorno</h3>
+  </section>
+<% } %>
+  </main>
+</body>
+</html>
